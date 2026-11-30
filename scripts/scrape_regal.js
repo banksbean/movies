@@ -5,7 +5,8 @@
 // status 'blocked' means Regal's rate limit kicked in (429 / Cloudflare challenge, which shows up as a hung request).
 // Do not try to get past it: wait a few minutes, then call __regalStep() again; progress is kept and it resumes.
 // `await window.__regalStep({finish: true})` finalizes early with the dates fetched so far (rest listed in `unfetched`).
-// Fallback when the download can't be reached: window.__regalChunk(i) returns chunk i (of `chunks`) of the raw JSON.
+// When the download can't be reached (always the case in Claude's built-in browser), use the compressed handoff below
+// (window.__regalPack / __regalPart). Older fallback: window.__regalChunk(i) returns chunk i (of `chunks`) of the raw JSON.
 // Unattended mode: `window.__regalAuto()` starts the whole pull in the page and returns at once. It calls __regalStep in a loop,
 // waits 10 minutes inside the page after each 'blocked' (same pace and waits as the manual steps, nothing is bypassed),
 // stops after 6 waits (finishing early if at least 28 dates were fetched), and records the outcome.
@@ -64,6 +65,7 @@ window.__regalStep = async (opts = {}) => {
     const json = JSON.stringify(raw), CH = 40000;
     window.__regalRaw = json;
     window.__regalChunk = i => json.slice(i * CH, (i + 1) * CH);
+    window.__regalPack = () => window.__regalPackRaw(json);
     const name = `regal-${T}-${st.day}.json`;
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], {type: 'application/json'}));
     a.download = name; document.body.appendChild(a); a.click();
@@ -71,6 +73,20 @@ window.__regalStep = async (opts = {}) => {
       bytes: json.length, chunks: Math.ceil(json.length / CH)};
   }
   return out;
+};
+// Compressed handoff (Claude's built-in browser drops page downloads): `await window.__regalPack()` gzips the raw JSON,
+// base64-encodes it, and returns {rawLen, rawSha256, b64Len, parts, partSha}. Read each piece with window.__regalPart(i),
+// check it against partSha[i] (first 16 hex of sha256 of the piece), join, base64-decode, gunzip, and check rawSha256.
+window.__regalPackRaw = async (json, PART = 9000) => {
+  const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const enc = new TextEncoder();
+  const gz = new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  let bin = ''; for (let i = 0; i < gz.length; i += 0x8000) bin += String.fromCharCode.apply(null, gz.subarray(i, i + 0x8000));
+  const b64 = btoa(bin), parts = Math.ceil(b64.length / PART);
+  window.__regalPart = i => b64.slice(i * PART, (i + 1) * PART);
+  const partSha = [];
+  for (let i = 0; i < parts; i++) partSha.push((await hex(enc.encode(window.__regalPart(i)))).slice(0, 16));
+  return {rawLen: json.length, rawSha256: await hex(enc.encode(json)), b64Len: b64.length, parts, partSha};
 };
 // Sleep that is not slowed down when the tab is in the background (uses a Worker timer where the page allows one).
 window.__regalSleep = window.__regalSleep || (() => {
