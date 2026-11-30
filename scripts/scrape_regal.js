@@ -6,11 +6,15 @@
 // Do not try to get past it: wait a few minutes, then call __regalStep() again; progress is kept and it resumes.
 // `await window.__regalStep({finish: true})` finalizes early with the dates fetched so far (rest listed in `unfetched`).
 // Fallback when the download can't be reached: window.__regalChunk(i) returns chunk i (of `chunks`) of the raw JSON.
+// Unattended mode: `window.__regalAuto()` starts the whole pull in the page and returns at once. It calls __regalStep in a loop,
+// waits 10 minutes inside the page after each 'blocked' (same pace and waits as the manual steps, nothing is bypassed),
+// stops after 6 waits (finishing early if at least 28 dates were fetched), and records the outcome.
+// Check it with `window.__regalAutoStatus()` (cheap; returns {phase, waits, last, result}). phase: running | waiting | done | failed.
 window.__regalStep = async (opts = {}) => {
   const T = '0758', KEY = 'regal_scrape_' + T, BUDGET = 30000, PACE = 1500, TIMEOUT = 10000;
   const t0 = Date.now();
   const api = d => `/api/getShowtimes?theatres=${T}&date=${d}&hoCode=&ignoreCache=false&moviesOnly=false`;
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const sleep = ms => (window.__regalSleep ? window.__regalSleep(ms) : new Promise(r => setTimeout(r, ms)));
   const get = u => Promise.race([
     fetch(u).then(async r => {
       const ct = r.headers.get('content-type') || '';
@@ -68,4 +72,48 @@ window.__regalStep = async (opts = {}) => {
   }
   return out;
 };
+// Sleep that is not slowed down when the tab is in the background (uses a Worker timer where the page allows one).
+window.__regalSleep = window.__regalSleep || (() => {
+  try {
+    const w = new Worker(URL.createObjectURL(new Blob(['onmessage=e=>setTimeout(()=>postMessage(e.data.id),e.data.ms)'], {type: 'text/javascript'})));
+    let n = 0; const waiting = {};
+    w.onmessage = e => { const f = waiting[e.data]; delete waiting[e.data]; if (f) f(); };
+    return ms => new Promise(r => { const id = ++n; waiting[id] = r; w.postMessage({id, ms}); });
+  } catch (e) { return ms => new Promise(r => setTimeout(r, ms)); }
+})();
+window.__regalAutoStatus = () => {
+  const a = window.__regalAutoState;
+  if (!a) return {phase: 'not started'};
+  return {phase: a.phase, waits: a.waits, startedAt: a.startedAt, updatedAt: a.updatedAt, last: a.last, result: a.result};
+};
+window.__regalAuto = (opts = {}) => {
+  const MAX_WAITS = opts.maxWaits ?? 6, WAIT = opts.waitMs ?? 600000, MIN_DATES = opts.minDates ?? 28;
+  if (window.__regalAutoState && ['running', 'waiting'].includes(window.__regalAutoState.phase)) return window.__regalAutoStatus();
+  const a = window.__regalAutoState = {phase: 'running', waits: 0, startedAt: new Date().toISOString(), updatedAt: null, last: null, result: null};
+  const mark = (phase, last) => { a.phase = phase; a.last = last; a.updatedAt = new Date().toISOString(); };
+  (async () => {
+    try {
+      for (;;) {
+        const r = await window.__regalStep();
+        if (r.status === 'done') { a.result = r; mark('done', r); return; }
+        if (r.status === 'running') { mark('running', r); continue; }
+        if (r.status === 'blocked') {
+          if (a.waits >= MAX_WAITS) {
+            const fetched = r.done || 0;
+            if (fetched >= MIN_DATES) { const f = await window.__regalStep({finish: true}); a.result = f; mark('done', f); }
+            else mark('failed', Object.assign({reason: 'still blocked after ' + MAX_WAITS + ' waits'}, r));
+            return;
+          }
+          a.waits++; mark('waiting', r);
+          await window.__regalSleep(WAIT);
+          mark('running', r);
+          continue;
+        }
+        mark('failed', r); return;
+      }
+    } catch (e) { mark('failed', {error: String(e)}); }
+  })();
+  return window.__regalAutoStatus();
+};
+
 await window.__regalStep();
