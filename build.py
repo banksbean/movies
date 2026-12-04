@@ -54,6 +54,11 @@ RT_OVERRIDE = {
     "It's a Wonderful Life 80th Anniversary": ("It's a Wonderful Life", 1946),
     "Fangoria: Silent Night Deadly Night (1984)": ("Silent Night, Deadly Night", 1984),
     "The Odyssey (Reissue)": ("The Odyssey", 2026),
+    "Twilight": ("Twilight", 2008), "The Twilight Saga: New Moon": ("The Twilight Saga: New Moon", 2009),
+    "The Twilight Saga: Eclipse": ("The Twilight Saga: Eclipse", 2010),
+    "The Twilight Saga: Breaking Dawn - Part 1": ("The Twilight Saga: Breaking Dawn Part 1", 2011),
+    "The Twilight Saga: Breaking Dawn - Part 2": ("The Twilight Saga: Breaking Dawn Part 2", 2012),
+    "Madoka Magica - Walpurgisnacht: Rising": ("Puella Magi Madoka Magica the Movie -Walpurgisnacht: Rising-", 2026),
     # Matched after series prefixes are stripped (see SERIES_PREFIX).
     "Krampus on Krampusnacht": ("Krampus", 2015), "Eight Crazy Nights": ("Adam Sandler's Eight Crazy Nights", 2002),
     "The Grinch": ("Dr. Seuss' The Grinch", 2018), "King of Kings": ("The King of Kings", 2025),
@@ -151,8 +156,11 @@ def clean_desc(d):
 
 # ---------- per-theatre readers: each returns (movies: {key: movie}, shows: [dict]) ----------
 
-def read_regal(raw, cache):
+def read_regal(raw, cache, prev=None):
     by_code = {m["MasterMovieCode"]: m for m in raw["movies"]}
+    # A compact handoff (scrape_regal.js __regalHandoff) sends only MasterMovieCode and Title for films already in
+    # data/movies.json; their details come from there.
+    known = {pm["id"]: pm for pm in (prev or {}).get("movies", []) if not str(pm.get("id", "")).startswith(("tp-", "osf-"))}
     slugs = raw.get("slugs", {})
     base_of, variant_of = {}, {}
     title_to_code = {m["Title"]: c for c, m in by_code.items()}
@@ -169,6 +177,9 @@ def read_regal(raw, cache):
         m = by_code[b]
         key = norm_title(m["Title"])
         if key not in movies:
+            pm = known.get(b) if "Duration" not in m else None
+            if pm:  # compact handoff: the opening date drives the RT lookup year
+                m = dict(m, OpeningDate=pm.get("opens") or "")
             media = m.get("Media") or []
             pick = lambda st: next((x.get("SecureUrl") for x in media if x.get("SubType") == st and x.get("SecureUrl")), "")
             k = rt_key(m)
@@ -184,6 +195,8 @@ def read_regal(raw, cache):
                 "kind": kind_of(title), "rtKey": k,
                 "pages": {"regal": f"https://www.regmovies.com/movies/{slugs.get(b) or slugify(title) + '-' + b.lower()}?site={THEATRE['code']}"},
             }
+            if pm:
+                movies[key].update({f: pm.get(f) or movies[key][f] for f in ("rating", "runtime", "genre", "desc", "directors", "cast", "poster", "wide", "trailer")})
         tags = [FLAGS[a] for a in attrs.split("|") if a in FLAGS]
         if variant_of.get(code) and variant_of[code] not in tags:
             tags.append(variant_of[code])
@@ -268,8 +281,16 @@ def gather(args, cache, report):
     for th_id, reader in (("regal", read_regal), ("tinpan", read_tinpan), ("osf", read_osf)):
         raw = load(args.get(th_id), None) if args.get(th_id) else None
         if raw and raw.get("shows"):
-            mv, sh = reader(raw, cache)
+            mv, sh = reader(raw, cache, prev) if th_id == "regal" else reader(raw, cache)
             report[th_id] = f"new pull ({len(sh)} shows)"
+            unf = {f"{d[6:10]}-{d[0:5]}" for d in raw.get("unfetched") or []}  # MM-DD-YYYY -> YYYY-MM-DD
+            if unf:  # a pull that finished early keeps the previous showtimes on the dates it did not reach
+                pmv, psh = read_previous(prev, th_id, cache)
+                kept = [x for x in psh if x["local"][:10] in unf]
+                for x in kept:
+                    mv.setdefault(x["key"], pmv[x["key"]])
+                sh += kept
+                report[th_id] += f" + kept {len(kept)} previous shows on {len(unf)} unfetched dates"
         else:
             mv, sh = read_previous(prev, th_id, cache)
             report[th_id] = f"kept previous data ({len(sh)} shows)" + (" - pull missing or empty" if args.get(th_id) else "")
@@ -392,5 +413,10 @@ if __name__ == "__main__":
             print(f"warning: {th} file {args[th]} not found; keeping previous {th} data", file=sys.stderr)
     if mode == "queries":
         print(json.dumps(queries(args)))
+    elif mode == "known":   # Regal film codes already in data/movies.json, for scrape_regal.js __regalHandoff
+        prev = load(OUT, {}) or {}
+        # Films with a missing poster, banner, trailer or description are left out so a new pull can fill them in.
+        print(json.dumps(sorted({m["id"] for m in prev.get("movies", []) if not str(m["id"]).startswith(("tp-", "osf-"))
+                                 and all(m.get(f) for f in ("poster", "wide", "trailer", "desc"))})))
     else:
         build(args)

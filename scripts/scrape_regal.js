@@ -10,7 +10,12 @@
 // Unattended mode: `window.__regalAuto()` starts the whole pull in the page and returns at once. It calls __regalStep in a loop,
 // waits 10 minutes inside the page after each 'blocked' (same pace and waits as the manual steps, nothing is bypassed),
 // stops after 6 waits (finishing early if at least 28 dates were fetched), and records the outcome.
-// Check it with `window.__regalAutoStatus()` (cheap; returns {phase, waits, last, result}). phase: running | waiting | done | failed.
+// Check it with `window.__regalAutoStatus()` (cheap; returns {phase, waits, last, result, nextCheckAt}). phase: running | waiting | done | failed.
+// `window.__regalAuto({maxDays: 75})` pulls only dates up to 75 days ahead; later dates go into `unfetched`, and build.py keeps
+// the previous showtimes for them (dates that far out are almost always opera/ballet broadcasts, which the site drops anyway).
+// Loading this file fetches nothing; it only defines the functions.
+// Compact handoff: `await window.__regalHandoff(<JSON list from build.py known>)` packs the finished pull with full details only for
+// films not already in data/movies.json (others carry code and title; build.py fills the rest), then returns the __regalPack result.
 window.__regalStep = async (opts = {}) => {
   const T = '0758', KEY = 'regal_scrape_' + T, BUDGET = 30000, PACE = 1500, TIMEOUT = 10000;
   const t0 = Date.now();
@@ -30,13 +35,16 @@ window.__regalStep = async (opts = {}) => {
   if (!st && window.__regalState) st = window.__regalState;
   let out;
   if (!st) {
+    const maxDays = opts.maxDays || window.__regalMaxDays || 0;
     const today = new Date().toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: '2-digit', day: '2-digit', year: 'numeric'}).replace(/\//g, '-');
     const r = await get(api(today));
     if (r.blocked) out = {status: 'blocked', http: r.blocked, at: 'first date'};
     else if (!r.body) out = {status: 'error', error: r.err, at: 'first date'};
     else {
       const dates = r.body.datesWithShows.map(d => { const [y, m, dd] = d.slice(0, 10).split('-'); return `${m}-${dd}-${y}`; });
-      st = {day: new Date().toISOString().slice(0, 10), dates, next: 0, shows: [], movies: {}, fails: [], retried: []};
+      const limit = maxDays ? new Date(Date.now() + maxDays * 864e5).toISOString().slice(0, 10) : '9999';
+      const inRange = d => `${d.slice(6, 10)}-${d.slice(0, 5)}` <= limit;
+      st = {day: new Date().toISOString().slice(0, 10), dates: dates.filter(inRange), skipped: dates.filter(d => !inRange(d)), next: 0, shows: [], movies: {}, fails: [], retried: []};
       (r.body.movies || []).forEach(m => { st.movies[m.MasterMovieCode] = m; });
       save();
     }
@@ -61,7 +69,7 @@ window.__regalStep = async (opts = {}) => {
     document.querySelectorAll('a[href*="/movies/"]').forEach(a => { const m = a.href.match(/movies\/([^?#]+?-(ho\d+))/i); if (m) slugs[m[2].toUpperCase()] = m[1]; });
     const raw = {fetched: new Date().toISOString(), theatre: T, movies: used.map(c => st.movies[c]).filter(Boolean),
       slugs: Object.fromEntries(used.filter(c => slugs[c]).map(c => [c, slugs[c]])), shows: st.shows, fails: st.fails,
-      unfetched: st.dates.slice(st.next)};
+      unfetched: st.dates.slice(st.next).concat(st.skipped || [])};
     const json = JSON.stringify(raw), CH = 40000;
     window.__regalRaw = json;
     window.__regalChunk = i => json.slice(i * CH, (i + 1) * CH);
@@ -69,7 +77,7 @@ window.__regalStep = async (opts = {}) => {
     const name = `regal-${T}-${st.day}.json`;
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], {type: 'application/json'}));
     a.download = name; document.body.appendChild(a); a.click();
-    out = {status: 'done', file: name, dates: st.dates.length, fetched: st.next, lastFetched: st.dates[st.next - 1], shows: st.shows.length, movies: raw.movies.length, fails: st.fails,
+    out = {status: 'done', file: name, dates: st.dates.length, skipped: (st.skipped || []).length, fetched: st.next, lastFetched: st.dates[st.next - 1], shows: st.shows.length, movies: raw.movies.length, fails: st.fails,
       bytes: json.length, chunks: Math.ceil(json.length / CH)};
   }
   return out;
@@ -100,9 +108,10 @@ window.__regalSleep = window.__regalSleep || (() => {
 window.__regalAutoStatus = () => {
   const a = window.__regalAutoState;
   if (!a) return {phase: 'not started'};
-  return {phase: a.phase, waits: a.waits, startedAt: a.startedAt, updatedAt: a.updatedAt, last: a.last, result: a.result};
+  return {phase: a.phase, waits: a.waits, startedAt: a.startedAt, updatedAt: a.updatedAt, nextCheckAt: a.nextCheckAt || null, last: a.last, result: a.result};
 };
 window.__regalAuto = (opts = {}) => {
+  if (opts.maxDays) window.__regalMaxDays = opts.maxDays;
   const MAX_WAITS = opts.maxWaits ?? 6, WAIT = opts.waitMs ?? 600000, MIN_DATES = opts.minDates ?? 28;
   if (window.__regalAutoState && ['running', 'waiting'].includes(window.__regalAutoState.phase)) return window.__regalAutoStatus();
   const a = window.__regalAutoState = {phase: 'running', waits: 0, startedAt: new Date().toISOString(), updatedAt: null, last: null, result: null};
@@ -120,7 +129,7 @@ window.__regalAuto = (opts = {}) => {
             else mark('failed', Object.assign({reason: 'still blocked after ' + MAX_WAITS + ' waits'}, r));
             return;
           }
-          a.waits++; mark('waiting', r);
+          a.waits++; a.nextCheckAt = new Date(Date.now() + WAIT + 60000).toISOString(); mark('waiting', r);
           await window.__regalSleep(WAIT);
           mark('running', r);
           continue;
@@ -132,4 +141,22 @@ window.__regalAuto = (opts = {}) => {
   return window.__regalAutoStatus();
 };
 
-await window.__regalStep();
+// Compact handoff (see the header): full details only for films build.py does not already have, and only the
+// performance attributes build.py shows (keep FL in step with FLAGS in build.py).
+window.__regalHandoff = async (known = []) => {
+  if (!window.__regalRaw) return {error: 'no finished pull in this tab'};
+  const K = new Set(known);
+  const FL = ['3D', 'IMAX', 'ScreenX', 'ScreenX 3D', 'InfinityVi', 'OC', 'Sub-Titled', 'Japanese', 'Korean', 'Spanish', 'Sensory', 'WatchParty'];
+  const KEEP = ['MasterMovieCode', 'Title', 'Rating', 'Duration', 'GenrePrimary', 'GenreSecondary', 'OpeningDate', 'Description', 'Directors', 'Actors', 'TrailerUrl'];
+  const SUBS = ['TV_SmallPosterImage', 'Mobile_MovieThumbnail', 'Mobile_MovieFeed', 'Trailer_Youtube'];
+  const r = JSON.parse(window.__regalRaw);
+  r.movies = r.movies.map(m => {
+    if (K.has(m.MasterMovieCode)) return {MasterMovieCode: m.MasterMovieCode, Title: m.Title};
+    const o = {}; KEEP.forEach(k => { if (m[k] != null) o[k] = m[k]; });
+    o.Media = (m.Media || []).filter(x => SUBS.includes(x.SubType) && x.SecureUrl).map(x => ({SubType: x.SubType, SecureUrl: x.SecureUrl}));
+    return o;
+  });
+  r.shows = r.shows.map(s => [s[0], s[1].slice(0, 16), s[2], s[3], s[4].split('|').filter(a => FL.includes(a)).join('|')]);
+  return window.__regalPackRaw(JSON.stringify(r));
+};
+'regal scraper loaded';

@@ -1,6 +1,8 @@
-// Run in a browser tab open on https://www.rottentomatoes.com (javascript_tool), after replacing __QUERIES__
-// with the JSON list printed by `python3 -I build.py queries RAW.json`. Returns {"Title|Year": [title, year, score, url]}.
-const Q = __QUERIES__;
+// Run in a browser tab open on https://www.rottentomatoes.com (javascript_tool). Either set `window.__rtQ = <JSON list printed by
+// python3 -I build.py queries ...>` first and run this file unchanged (e.g. loaded from GitHub), or replace __QUERIES__ below with that list.
+// Returns a JSON string {"Title|Year": [title, year, score, url]}.
+(async () => {
+const Q = window.__rtQ || __QUERIES__;
 const norm = s => s.toLowerCase().replace(/william shakespeare's/, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 const res = {};
 for (let i = 0; i < Q.length; i += 8) {
@@ -20,4 +22,5 @@ for (let i = 0; i < Q.length; i += 8) {
     } catch (e) { res[q] = ['ERR', String(e)]; }
   }));
 }
-JSON.stringify(res);
+return JSON.stringify(res);
+})()
