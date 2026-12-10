@@ -32,7 +32,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/avengers_doomsday",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "Batman Returns|0": {
 "title": "Batman Returns",
@@ -149,9 +149,9 @@
 "Dune: Part Three|2026": {
 "title": "Dune: Part Three",
 "year": 2026,
-"score": "",
+"score": "77",
 "url": "https://www.rottentomatoes.com/m/dune_part_three",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "Ebenezer|2026": {
 "title": "Ebenezer",
@@ -200,7 +200,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/fing",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "Fjord|2026": {
 "title": "Fjord",
@@ -228,7 +228,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/godzilla_minus_zero_minus_color",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "Godzilla Minus Zero|2026": {
 "title": "Godzilla Minus Zero",
@@ -375,7 +375,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/jumanji_open_world",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "King - Premiere Show (Hindi)|2026": {
 "title": "",
@@ -445,7 +445,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/mr_irrelevant_2026",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "Naughty List: Batman Returns|2026": {
 "title": "",
@@ -578,7 +578,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/power_trip_2",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "Private Event at Tin Pan|2026": {
 "title": "",
@@ -599,7 +599,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/puella_magi_madoka_magica_the_movie_walpurgisnacht_rising",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "Romeo + Juliet|1996": {
 "title": "William Shakespeare's Romeo + Juliet",
@@ -607,6 +607,13 @@
 "score": "79",
 "url": "https://www.rottentomatoes.com/m/william_shakespeares_romeo_and_juliet",
 "checked": "2026-11-18"
+},
+"Shen Yun Unbroken: The Battle Beyond the Stage|2027": {
+"title": "Shen Yun Unbroken: The Battle Beyond the Stage",
+"year": 2026,
+"score": "",
+"url": "https://www.rottentomatoes.com/m/shen_yun_unbroken_the_battle_beyond_the_stage",
+"checked": "2026-12-09"
 },
 "Silent Night, Deadly Night|1984": {
 "title": "Silent Night, Deadly Night",
@@ -634,7 +641,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/the_angry_birds_movie_3",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "The Caged|2026": {
 "title": "The Caged",
@@ -853,6 +860,13 @@
 "url": "",
 "checked": "2026-12-04"
 },
+"The VelociPastor Fan Event Double Feature|2027": {
+"title": "",
+"year": null,
+"score": "",
+"url": "",
+"checked": "2026-12-09"
+},
 "The World's End|2013": {
 "title": "The World's End",
 "year": 2013,
@@ -935,7 +949,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/werwulf",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 },
 "White Christmas|1954": {
 "title": "White Christmas",
@@ -977,6 +991,6 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/zero_ad_the_birth_of_christ",
-"checked": "2026-12-07"
+"checked": "2026-12-09"
 }
 }
