@@ -19,7 +19,7 @@
 window.__regalStep = async (opts = {}) => {
   const T = '0758', KEY = 'regal_scrape_' + T, BUDGET = 30000, PACE = 1500, TIMEOUT = 10000;
   const t0 = Date.now();
-  const api = d => `/api/getShowtimes?theatres=${T}&date=${d}&hoCode=&ignoreCache=false&moviesOnly=false`;
+  const api = d => `/api/getShowtimes?theatres=${T}&date=${d}&hoCode=&ignoreCache=true&moviesOnly=false`;
   const sleep = ms => (window.__regalSleep ? window.__regalSleep(ms) : new Promise(r => setTimeout(r, ms)));
   const get = u => Promise.race([
     fetch(u).then(async r => {
