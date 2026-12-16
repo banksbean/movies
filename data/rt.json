@@ -27,12 +27,19 @@
 "url": "https://www.rottentomatoes.com/m/addams_family_values",
 "checked": "2026-11-18"
 },
+"Artificial|2027": {
+"title": "Artificial",
+"year": 2026,
+"score": "93",
+"url": "https://www.rottentomatoes.com/m/artificial_2026",
+"checked": "2026-12-15"
+},
 "Avengers: Doomsday|2026": {
 "title": "Avengers: Doomsday",
 "year": 2026,
-"score": "",
+"score": "52",
 "url": "https://www.rottentomatoes.com/m/avengers_doomsday",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "Batman Returns|0": {
 "title": "Batman Returns",
@@ -44,16 +51,16 @@
 "Behemoth!|2026": {
 "title": "Behemoth!",
 "year": 2026,
-"score": "80",
+"score": "78",
 "url": "https://www.rottentomatoes.com/m/behemoth_2026",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Bitter Christmas|2026": {
 "title": "Bitter Christmas",
 "year": 2026,
-"score": "76",
+"score": "77",
 "url": "https://www.rottentomatoes.com/m/bitter_christmas",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Black Christmas|1974": {
 "title": "Black Christmas",
@@ -88,7 +95,7 @@
 "year": 2026,
 "score": "100",
 "url": "https://www.rottentomatoes.com/m/cameron_winter_at_carnegie_hall",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Christmas in Connecticut|1945": {
 "title": "Christmas in Connecticut",
@@ -109,7 +116,7 @@
 "year": 2026,
 "score": "98",
 "url": "https://www.rottentomatoes.com/m/club_kid",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Cowboys & Aliens|2011": {
 "title": "Cowboys & Aliens",
@@ -137,7 +144,7 @@
 "year": 2026,
 "score": "71",
 "url": "https://www.rottentomatoes.com/m/drummer_boy",
-"checked": "2026-12-04"
+"checked": "2026-12-15"
 },
 "Drummer Boy|2026": {
 "title": "Drummer Boy",
@@ -149,16 +156,16 @@
 "Dune: Part Three|2026": {
 "title": "Dune: Part Three",
 "year": 2026,
-"score": "77",
+"score": "79",
 "url": "https://www.rottentomatoes.com/m/dune_part_three",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "Ebenezer|2026": {
 "title": "Ebenezer",
 "year": 2026,
-"score": "55",
+"score": "54",
 "url": "https://www.rottentomatoes.com/m/ebenezer_2026",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Elf|2003": {
 "title": "Elf",
@@ -170,9 +177,9 @@
 "Elsinore|2026": {
 "title": "Elsinore",
 "year": 2026,
-"score": "85",
+"score": "84",
 "url": "https://www.rottentomatoes.com/m/elsinore",
-"checked": "2026-12-04"
+"checked": "2026-12-15"
 },
 "Everest: The Other Side|2026": {
 "title": "Everest: The Other Side",
@@ -188,19 +195,26 @@
 "url": "https://www.rottentomatoes.com/m/eyes_wide_shut",
 "checked": "2026-11-23"
 },
+"Fangoria Staff Picks: The Exorcist|2027": {
+"title": "",
+"year": null,
+"score": "",
+"url": "",
+"checked": "2026-12-15"
+},
 "Fatherland|2026": {
 "title": "Fatherland",
 "year": 2026,
 "score": "93",
 "url": "https://www.rottentomatoes.com/m/fatherland_2026",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Fing!|2027": {
 "title": "Fing!",
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/fing",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "Fjord|2026": {
 "title": "Fjord",
@@ -214,7 +228,7 @@
 "year": 2026,
 "score": "37",
 "url": "https://www.rottentomatoes.com/m/focker_in_law",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Ghost Soldier|2026": {
 "title": "Ghost Soldier",
@@ -228,7 +242,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/godzilla_minus_zero_minus_color",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "Godzilla Minus Zero|2026": {
 "title": "Godzilla Minus Zero",
@@ -303,16 +317,16 @@
 "Hershey|2026": {
 "title": "Hershey",
 "year": 2026,
-"score": "22",
+"score": "21",
 "url": "https://www.rottentomatoes.com/m/hershey",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Hexed|2026": {
 "title": "Hexed",
 "year": 2026,
 "score": "69",
 "url": "https://www.rottentomatoes.com/m/hexed_2026",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Home Alone|1990": {
 "title": "Home Alone",
@@ -375,7 +389,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/jumanji_open_world",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "King - Premiere Show (Hindi)|2026": {
 "title": "",
@@ -397,6 +411,13 @@
 "score": "95",
 "url": "https://www.rottentomatoes.com/m/klaus",
 "checked": "2026-11-23"
+},
+"Krampus|0": {
+"title": "Krampus",
+"year": 2015,
+"score": "67",
+"url": "https://www.rottentomatoes.com/m/krampus",
+"checked": "2026-12-15"
 },
 "Krampus|2015": {
 "title": "Krampus",
@@ -445,7 +466,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/mr_irrelevant_2026",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "Naughty List: Batman Returns|2026": {
 "title": "",
@@ -564,7 +585,7 @@
 "year": 2026,
 "score": "98",
 "url": "https://www.rottentomatoes.com/m/nuisance_bear",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Paper Tiger|2026": {
 "title": "Paper Tiger",
@@ -578,7 +599,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/power_trip_2",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "Private Event at Tin Pan|2026": {
 "title": "",
@@ -592,14 +613,14 @@
 "year": 2026,
 "score": "95",
 "url": "https://www.rottentomatoes.com/m/project_hail_mary",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Puella Magi Madoka Magica the Movie -Walpurgisnacht: Rising-|2026": {
 "title": "Puella Magi Madoka Magica the Movie -Walpurgisnacht: Rising-",
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/puella_magi_madoka_magica_the_movie_walpurgisnacht_rising",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "Romeo + Juliet|1996": {
 "title": "William Shakespeare's Romeo + Juliet",
@@ -613,7 +634,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/shen_yun_unbroken_the_battle_beyond_the_stage",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "Silent Night, Deadly Night|1984": {
 "title": "Silent Night, Deadly Night",
@@ -634,14 +655,14 @@
 "year": 2026,
 "score": "90",
 "url": "https://www.rottentomatoes.com/m/spider_man_brand_new_day",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "The Angry Birds Movie 3|2026": {
 "title": "The Angry Birds Movie 3",
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/the_angry_birds_movie_3",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "The Caged|2026": {
 "title": "The Caged",
@@ -676,7 +697,7 @@
 "year": 2026,
 "score": "91",
 "url": "https://www.rottentomatoes.com/m/the_debut_2026",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "The Departed|2006": {
 "title": "The Departed",
@@ -684,6 +705,13 @@
 "score": "91",
 "url": "https://www.rottentomatoes.com/m/departed",
 "checked": "2026-11-18"
+},
+"The Exorcist|1973": {
+"title": "The Exorcist",
+"year": 1973,
+"score": "78",
+"url": "https://www.rottentomatoes.com/m/exorcist",
+"checked": "2026-12-15"
 },
 "The Fast and the Furious: Tokyo Drift|2006": {
 "title": "The Fast and the Furious: Tokyo Drift",
@@ -737,9 +765,9 @@
 "The Hunger Games: Sunrise on the Reaping|2026": {
 "title": "The Hunger Games: Sunrise on the Reaping",
 "year": 2026,
-"score": "67",
+"score": "66",
 "url": "https://www.rottentomatoes.com/m/the_hunger_games_sunrise_on_the_reaping",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "The Hunger|1983": {
 "title": "The Hunger",
@@ -781,14 +809,14 @@
 "year": 2026,
 "score": "94",
 "url": "https://www.rottentomatoes.com/m/the_odyssey_2026",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "The Only Living Pickpocket in New York|2026": {
 "title": "The Only Living Pickpocket in New York",
 "year": 2026,
 "score": "97",
 "url": "https://www.rottentomatoes.com/m/the_only_living_pickpocket_in_new_york",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "The Polar Express|2004": {
 "title": "The Polar Express",
@@ -860,6 +888,13 @@
 "url": "",
 "checked": "2026-12-04"
 },
+"The VelociPastor 2|2027": {
+"title": "The VelociPastor 2",
+"year": 2026,
+"score": "",
+"url": "https://www.rottentomatoes.com/m/the_velocipastor_2",
+"checked": "2026-12-15"
+},
 "The VelociPastor Fan Event Double Feature|2027": {
 "title": "",
 "year": null,
@@ -928,14 +963,14 @@
 "year": 2026,
 "score": "42",
 "url": "https://www.rottentomatoes.com/m/violent_night_2",
-"checked": "2026-12-04"
+"checked": "2026-12-15"
 },
 "Violent Night 2|2026": {
 "title": "Violent Night 2",
 "year": 2026,
 "score": "42",
 "url": "https://www.rottentomatoes.com/m/violent_night_2",
-"checked": "2026-12-04"
+"checked": "2026-12-15"
 },
 "Waterworld|1995": {
 "title": "Waterworld",
@@ -949,7 +984,7 @@
 "year": 2026,
 "score": "",
 "url": "https://www.rottentomatoes.com/m/werwulf",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 },
 "White Christmas|1954": {
 "title": "White Christmas",
@@ -977,20 +1012,20 @@
 "year": 2026,
 "score": "97",
 "url": "https://www.rottentomatoes.com/m/wildwood",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "You Can See Everything|2026": {
 "title": "You Can See Everything",
 "year": 2026,
 "score": "97",
 "url": "https://www.rottentomatoes.com/m/you_can_see_everything",
-"checked": "2026-12-07"
+"checked": "2026-12-15"
 },
 "Zero A.D.: The Birth of Christ|2026": {
 "title": "ZERO A.D.: The Birth of Christ",
 "year": 2026,
-"score": "",
+"score": "44",
 "url": "https://www.rottentomatoes.com/m/zero_ad_the_birth_of_christ",
-"checked": "2026-12-09"
+"checked": "2026-12-15"
 }
 }
