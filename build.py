@@ -53,6 +53,7 @@ RT_OVERRIDE = {
     "The Holiday 20th Anniversary": ("The Holiday", 2006), "Moulin Rouge! 25th Anniversary": ("Moulin Rouge!", 2001),
     "It's a Wonderful Life 80th Anniversary": ("It's a Wonderful Life", 1946),
     "Fangoria: Silent Night Deadly Night (1984)": ("Silent Night, Deadly Night", 1984),
+    "Fangoria Staff Picks: The Exorcist": ("The Exorcist", 1973),
     "The Odyssey (Reissue)": ("The Odyssey", 2026),
     "Twilight": ("Twilight", 2008), "The Twilight Saga: New Moon": ("The Twilight Saga: New Moon", 2009),
     "The Twilight Saga: Eclipse": ("The Twilight Saga: Eclipse", 2010),
