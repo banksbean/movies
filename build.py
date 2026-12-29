@@ -56,8 +56,6 @@ RT_OVERRIDE = {
     "Fangoria: Silent Night Deadly Night (1984)": ("Silent Night, Deadly Night", 1984),
     "Fangoria Staff Picks: The Exorcist": ("The Exorcist", 1973),
     "The Prestige 20th Anniversary": ("The Prestige", 2006), "The Hateful Eight: Roadshow Edition": ("The Hateful Eight", 2015),
-    "Avengers: Doomsday Infinity Vision (OCAP)": ("Avengers: Doomsday", 2026),
-    "Violent Night 2 (Open Cap/ Eng Sub)": ("Violent Night 2", 2026),
     "The Odyssey (Reissue)": ("The Odyssey", 2026),
     "Twilight": ("Twilight", 2008), "The Twilight Saga: New Moon": ("The Twilight Saga: New Moon", 2009),
     "The Twilight Saga: Eclipse": ("The Twilight Saga: Eclipse", 2010),
@@ -74,8 +72,9 @@ RT_OVERRIDE = {
 SERIES_PREFIX = re.compile(r"^(?:[A-Z]{2,6}\d{2}|Naughty List|Nice List|Vice Films|Fangoria|Fathom(?: Events)?|RealD 3D|"
                            r"Studio Ghibli Fest(?: \d{4})?|Cult Classics?|Throwback Thursday|Flashback Cinema|IMAX)\s*:\s*", re.I)
 # Variant suffixes folded into the base movie (shown as a tag on the showtime).
-VARIANTS = [(re.compile(r"\s*\(Open Cap/Eng Sub\)\s*$", re.I), "Open caption"), (re.compile(r"\s*\(Sensory\)\s*$", re.I), "Sensory friendly"),
-            (re.compile(r"\s+OCAP\s*$", re.I), "Open caption"), (re.compile(r"\s+\(?Open Caption(ed)?\)?\s*$", re.I), "Open caption")]
+VARIANTS = [(re.compile(r"\s+Infinity ?Vision\s*\(?OCAP\)?\s*$", re.I), "InfinityVision · Open caption"),
+            (re.compile(r"\s*\(Open Cap/\s*Eng Sub\)\s*$", re.I), "Open caption"), (re.compile(r"\s*\(Sensory\)\s*$", re.I), "Sensory friendly"),
+            (re.compile(r"\s+\(?OCAP\)?\s*$", re.I), "Open caption"), (re.compile(r"\s+\(?Open Caption(ed)?\)?\s*$", re.I), "Open caption")]
 FLAGS = {"3D": "3D", "IMAX": "IMAX", "ScreenX": "ScreenX", "ScreenX 3D": "ScreenX 3D", "InfinityVi": "InfinityVision", "OC": "Open caption",
          "Sub-Titled": "Subtitled", "Japanese": "Japanese", "Korean": "Korean", "Spanish": "Spanish", "Sensory": "Sensory friendly", "WatchParty": "Watch party"}
 
