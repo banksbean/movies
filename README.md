@@ -38,6 +38,10 @@ Rotten Tomatoes lookups strip series labels in front of a title (`Naughty List:`
 `Fangoria:`, `Vice Films:` and others in `SERIES_PREFIX` in build.py). A re-run with no year in its title is looked up as year 0,
 which `scrape_rt.js` treats as "exact title, any year". Odd titles get a fixed lookup in `RT_OVERRIDE`.
 
+The "Sci-fi" button uses the `scifi` field build.py sets on each film: Rotten Tomatoes genres (read by `scrape_rt.js` from the
+film's RT page, cached in `data/rt.json`) decide, and the theater's own genre is used only when RT has none. Regal alone is not enough:
+it files films such as Dune under Action / Adventure.
+
 Only movies are listed. `NOT_MOVIE` in build.py drops opera, ballet and theatre broadcasts, TV specials and
 private rentals at every theater (concert films stay) (including when a theater keeps its previous data); the build prints them as `droppedNonMovies`.
 

@@ -260,6 +260,7 @@ footer{color:var(--muted);font-size:12px;padding:20px 0 30px;border-top:1px soli
       <button class="chip" data-k="classic">Classics</button>
       <button class="chip" data-k="event">Events &amp; live</button>
       <span class="sep"></span>
+      <button class="chip" data-f="scifi">Sci-fi</button>
       <button class="chip" data-f="fresh">RT 70%+</button>
       <button class="chip" data-f="starred">★ Starred</button>
       <button class="chip" data-f="pla">IMAX / 3D</button>
@@ -347,6 +348,7 @@ function applyTheatres(){
 
 function visible(m){
   if(state.kinds.size && !state.kinds.has(m.kind)) return false;
+  if(state.flags.has("scifi") && !m.scifi) return false;
   if(state.flags.has("fresh") && !(+m.rt>=70)) return false;
   if(state.flags.has("starred") && !store.star[m.id]) return false;
   if(state.flags.has("pla") && !m.big) return false;
