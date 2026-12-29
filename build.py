@@ -45,6 +45,7 @@ NOT_MOVIE = re.compile(r"^(Met Op\b|Royal Ballet|Bolshoi|National Theatre|NT Liv
 NO_RT = re.compile(r"^(Met Op|Royal Ballet|BTS |Prince 3121|IMAX: George|George Michael|Andre Rieu|Festive Fun|Monday Mystery|Doctor Who|National Theatre|Bolshoi|Fathom)|Mystery Movie", re.I)
 EVENT = re.compile(r"^(Met Op|Royal Ballet|BTS |Prince 3121|IMAX: George|George Michael|Andre Rieu|Monday Mystery|Doctor Who|National Theatre|Bolshoi|Festive Fun)|Live$|Concert|Fan Event|Insider Screening|Early Access|Mystery Movie", re.I)
 CLASSIC = re.compile(r"^(CUT26|Fangoria|Vice Films)|Anniversary|\(Reissue\)|\b4K$|\(\d{4}\)\s*$", re.I)
+SCIFI = re.compile(r"sci-?fi|science fiction", re.I)
 # Original release years for re-releases whose Regal title carries no year.
 RT_OVERRIDE = {
     "The Host 4K": ("The Host", 2006), "A Beautiful Mind 25th Anniversary": ("A Beautiful Mind", 2001),
@@ -133,6 +134,12 @@ def indie_rt_key(title, year):
         t, y = RT_OVERRIDE[t]
         return f"{t}|{y}"
     return f"{t}|{year or datetime.now(TZ).year}"
+
+
+def is_scifi(m, cache):
+    """Rotten Tomatoes genres decide (Regal files Dune and Avengers under Action); the theatre's genre is the fallback."""
+    genres = (cache.get(m.get("rtKey")) or {}).get("genres")
+    return any(SCIFI.search(g) for g in genres) if genres else bool(SCIFI.search(m.get("genre") or ""))
 
 
 def load(p, default):
@@ -315,7 +322,7 @@ def queries(args):
                 continue
             c = cache.get(k)
             recent = int(k.rsplit("|", 1)[1] or 0) >= now.year - 1
-            stale = not c or not c.get("score") or (recent and c.get("checked", "") < (now - timedelta(days=6)).strftime("%Y-%m-%d"))
+            stale = not c or not c.get("score") or "genres" not in c or (recent and c.get("checked", "") < (now - timedelta(days=6)).strftime("%Y-%m-%d"))
             if stale:
                 out.add(k)
     return sorted(out)
@@ -326,7 +333,11 @@ def build(args):
     today = datetime.now(TZ).strftime("%Y-%m-%d")
     for k, v in (load(args.get("rt"), {}) or {}).items():
         if v and v[0] not in ("NOMATCH", "ERR"):
+            old = cache.get(k) or {}
             cache[k] = {"title": v[0], "year": v[1], "score": v[2] or "", "url": v[3], "checked": today}
+            genres = v[4] if len(v) > 4 and v[4] is not None else old.get("genres")
+            if genres is not None:
+                cache[k]["genres"] = genres
         elif k not in cache:
             cache[k] = {"title": "", "year": None, "score": "", "url": "", "checked": today}
     os.makedirs(os.path.dirname(RT_CACHE), exist_ok=True)
@@ -370,6 +381,7 @@ def build(args):
         days = sorted({s[1][:10] for s in mine})
         m["first"], m["last"], m["days"], m["shows"] = days[0], days[-1], len(days), len(mine)
         m["theatres"] = sorted({s[7] for s in mine})
+        m["scifi"] = is_scifi(m, cache)
         m["pages"] = sorted([[TH[k], v] for k, v in m["pages"].items() if v and TH[k] in m["theatres"]])
         m.pop("regal", None)
 
