@@ -1,11 +1,12 @@
 // Run in a browser tab open on https://www.regmovies.com/theatres/regal-old-mill-0758 (javascript_tool).
 // Re-runnable and paced: each run fetches dates one at a time (PACE ms apart) for at most BUDGET ms, saves progress
 // in sessionStorage, and returns {status:'running', done, total}. After the first run, call `await window.__regalStep()` (or rerun this file) until it returns status 'done';
-// it then downloads regal-0758-YYYY-MM-DD.json to Downloads and returns {status:'done', file, dates, shows, movies, fails, chunks}.
+// it then keeps the raw JSON in the page and returns {status:'done', file, dates, shows, movies, fails, chunks}.
+// `file` is only a label for the pull (regal-0758-YYYY-MM-DD.json); nothing is downloaded or saved.
 // status 'blocked' means Regal's rate limit kicked in (429 / Cloudflare challenge, which shows up as a hung request).
 // Do not try to get past it: wait a few minutes, then call __regalStep() again; progress is kept and it resumes.
 // `await window.__regalStep({finish: true})` finalizes early with the dates fetched so far (rest listed in `unfetched`).
-// When the download can't be reached (always the case in Claude's built-in browser), use the compressed handoff below
+// To get the data out of the page, use the compressed handoff below
 // (window.__regalPack / __regalPart). Older fallback: window.__regalChunk(i) returns chunk i (of `chunks`) of the raw JSON.
 // Unattended mode: `window.__regalAuto()` starts the whole pull in the page and returns at once. It calls __regalStep in a loop,
 // waits 10 minutes inside the page after each 'blocked' (same pace and waits as the manual steps, nothing is bypassed),
@@ -75,14 +76,12 @@ window.__regalStep = async (opts = {}) => {
     window.__regalChunk = i => json.slice(i * CH, (i + 1) * CH);
     window.__regalPack = () => window.__regalPackRaw(json);
     const name = `regal-${T}-${st.day}.json`;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], {type: 'application/json'}));
-    a.download = name; document.body.appendChild(a); a.click();
     out = {status: 'done', file: name, dates: st.dates.length, skipped: (st.skipped || []).length, fetched: st.next, lastFetched: st.dates[st.next - 1], shows: st.shows.length, movies: raw.movies.length, fails: st.fails,
       bytes: json.length, chunks: Math.ceil(json.length / CH)};
   }
   return out;
 };
-// Compressed handoff (Claude's built-in browser drops page downloads): `await window.__regalPack()` gzips the raw JSON,
+// Compressed handoff: `await window.__regalPack()` gzips the raw JSON,
 // base64-encodes it, and returns {rawLen, rawSha256, b64Len, parts, partSha}. Read each piece with window.__regalPart(i),
 // check it against partSha[i] (first 16 hex of sha256 of the piece), join, base64-decode, gunzip, and check rawSha256.
 window.__regalPackRaw = async (json, PART = 9000) => {
